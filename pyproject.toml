@@ -1,0 +1,29 @@
+[project]
+name = "minivc"
+version = "0.1.0"
+description = "AI agents that find early stage startups before they raise"
+readme = "README.md"
+authors = [
+    { name = "Benjamin Kahane", email = "287756159+bkahane87@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "exa-py>=2.30.0",
+    "google-genai>=3.7.0",
+    "httpx>=0.28.1",
+    "openai>=3.63.0",
+    "python-dotenv>=1.2.4",
+    "supabase>=2.34.1",
+]
+
+[project.scripts]
+minivc = "minivc:main"
+
+[build-system]
+requires = ["uv_build>=0.13.8,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
