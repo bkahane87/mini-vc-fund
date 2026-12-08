@@ -21,3 +21,10 @@ Two to four lines after each phase, in my own words: what was built, what I lear
 - Learned why limits matter on free tiers: a cap of 40 scope checks a day stops the day-one YC flood from using up free model requests, and a cap of 4 per source keeps a mix of sources in every email.
 - Learned the difference between a feed (fixed steps written ahead of time, no AI) and a hunter agent (an AI with a goal and tools that decides its own searches).
 - Confused me at first: why we'd remove working settings. The plan changed, and old names left in the code mislead later tasks.
+
+## Task 4: Leads and company identity
+
+- Built `leads.py`: one standard lead format every source uses, plus rules that recognize the same company written different ways (`www.acme.ai/about` and `acme.ai` both become `acme.ai`).
+- Learned why platform sites like TechCrunch or Reddit never count as a company's domain: we match companies by domain, so two startups both tagged `techcrunch.com` would merge into one fake company.
+- Learned that code checks every quote the AI gives us is really on the page, ignoring only style (capitals, curly quotes, dashes, spaces), because AI can invent quotes that sound real.
+- Confused me at first: TechCrunch is a real website, just not the company's own one.

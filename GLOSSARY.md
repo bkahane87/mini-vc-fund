@@ -48,4 +48,11 @@ Plain language definitions, added as each term comes up.
 - **Tier:** Hot, Interesting, Watchlist or Pass. Computed by code from quality, legit and timing, never by a model
 - **trafilatura:** a library that turns a messy web page into just its readable text
 - **Phase 2 keys:** keys needed later (feedback buttons), listed separately by the key check so they are not flagged as missing
+- **Lead:** one sighting of a company by one source, with the link and quote that prove it. Every source reports leads in the same format
+- **Domain / subdomain:** the website name (`acme.ai`); a subdomain is a prefix on it (`app.` or `www.` in `app.acme.ai`)
+- **Registrable domain:** the part a company actually buys: usually the last two pieces (`acme.ai`), three for two-part country endings (`shalom.co.il`)
+- **Normalize:** rewrite different forms of the same thing into one standard form so they can be compared
+- **Platform domain:** a site hosting many people's content (reddit.com, substack.com, vercel.app). Where we found a company, never its own website
+- **Name key:** a company name boiled down (lowercase, no punctuation, no Inc or Ltd at the end) so spellings match
+- **Frozen dataclass:** a container whose fields cannot be changed after it is made
 - **Secret (`FEEDBACK_SECRET`):** a random value only our system knows, used to sign the one click links so nobody can fake a click
