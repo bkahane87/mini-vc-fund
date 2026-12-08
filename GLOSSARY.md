@@ -24,4 +24,19 @@ Plain language definitions, added as each term comes up.
 - **Test:** a small program that checks other code does what it promises. Run with `uv run pytest`
 - **Test driven development (TDD):** write the test first, watch it fail, then write the code that makes it pass
 - **OpenRouter:** one account and key that reaches many models (Claude, GPT, open source)
+- **Model ID:** the exact name a service uses for one model, such as `anthropic/claude-sonnet-5.5`. Copied from the provider's list, never guessed
+- **Provider:** the service you reach a model through: OpenRouter or Google AI Studio
+- **Routing:** choosing which model handles a request, based on the job (spotter, researcher, judge)
+- **Rate limit / 429:** the service saying "too many requests, slow down". 429 is the web's error number for it; Google calls it `RESOURCE_EXHAUSTED`
+- **Fallback / backup model:** when the first choice is rate limited or the monthly cap is reached, the same request goes to the backup. Once only; if the backup fails too, the run stops with a clear error
+- **Exception:** Python's way of saying "something went wrong, stop here unless someone handles it", such as `RateLimited`
+- **Token:** the unit models read and write, about 3/4 of a word. Input tokens are what you send; output tokens are what the model writes back (and cost more)
+- **Thinking tokens:** words a model writes to itself before answering. They count as output, which is why Gemini used 176 tokens to say "Ready"
+- **Spending cap:** a monthly dollar limit (`MONTHLY_CAP_USD`). Past it, Claude jobs use their backup
+- **Dataclass:** a simple container with named fields, such as `LLMResult` (text, model, tokens, cost, tool calls)
+- **Interface (`Protocol`):** a promise about shape: anything with a `complete()` method that works this way counts as a provider. Lets tests swap in fakes
+- **Adapter:** code that translates our standard request into one service's format and its answer back
+- **Fake / fixture:** a fake is a pretend provider that answers instantly for free; a fixture is pytest's way of handing each test a fresh one
+- **JSON mode:** asking the model to answer in strict machine readable format, so code can read it reliably
+- **Tool call:** a model asking to use a tool ("search the web for X") instead of answering. The researcher relies on this
 - **Secret (`FEEDBACK_SECRET`):** a random value only our system knows, used to sign the one click links so nobody can fake a click
