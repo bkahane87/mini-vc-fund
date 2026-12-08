@@ -10,16 +10,19 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# Every key the project needs. The rest of the code reads key names from here.
+# Every key the working product needs. The rest of the code reads key names from here.
 REQUIRED_KEYS: tuple[str, ...] = (
     "OPENROUTER_API_KEY",
     "GEMINI_API_KEY",
     "EXA_API_KEY",
     "SUPABASE_URL",
     "SUPABASE_SERVICE_KEY",
-    "PRODUCT_HUNT_TOKEN",
     "GMAIL_ADDRESS",
     "GMAIL_APP_PASSWORD",
+)
+
+# Keys for phase 2 (Meet/Watch/Pass buttons). Reported, but not needed yet.
+PHASE2_KEYS: tuple[str, ...] = (
     "FEEDBACK_SECRET",
     "FEEDBACK_BASE_URL",
 )
@@ -28,9 +31,9 @@ REQUIRED_KEYS: tuple[str, ...] = (
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
-def check_env(env: Mapping[str, str]) -> dict[str, bool]:
-    """For each required key: True if it has a non-blank value, False otherwise."""
-    return {key: bool(env.get(key, "").strip()) for key in REQUIRED_KEYS}
+def check_env(env: Mapping[str, str], keys: tuple[str, ...] = REQUIRED_KEYS) -> dict[str, bool]:
+    """For each key: True if it has a non-blank value, False otherwise."""
+    return {key: bool(env.get(key, "").strip()) for key in keys}
 
 
 def load_env() -> None:
@@ -45,6 +48,9 @@ def main() -> None:
     load_env()
     for key, ok in check_env(os.environ).items():
         print(f"{key:<22} {'OK' if ok else 'MISSING'}")
+    print("-- phase 2 (not needed yet)")
+    for key, ok in check_env(os.environ, PHASE2_KEYS).items():
+        print(f"{key:<22} {'OK' if ok else 'not set'}")
 
 
 if __name__ == "__main__":

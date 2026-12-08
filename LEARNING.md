@@ -14,3 +14,10 @@ Two to four lines after each phase, in my own words: what was built, what I lear
 - Learned to match model to job: cheap free models for high volume, simple yes/no work (spotters); Haiku for research; Sonnet for the judge, where quality matters most. Haiku costs about 20 times less than Sonnet.
 - Saw a free model (Gemma) fail on day one, which is why every job has a backup and why model IDs live in one settings file.
 - Confused me: the gateway isn't an AI model itself; it's our code choosing which model to call.
+
+## Task 3: Clean up and new settings
+
+- Brought the settings in line with the new plan: removed the Form D and Product Hunt leftovers, added the hunter model, target countries, quality points and daily work limits.
+- Learned why limits matter on free tiers: a cap of 40 scope checks a day stops the day-one YC flood from using up free model requests, and a cap of 4 per source keeps a mix of sources in every email.
+- Learned the difference between a feed (fixed steps written ahead of time, no AI) and a hunter agent (an AI with a goal and tools that decides its own searches).
+- Confused me at first: why we'd remove working settings. The plan changed, and old names left in the code mislead later tasks.

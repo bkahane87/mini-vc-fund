@@ -39,4 +39,13 @@ Plain language definitions, added as each term comes up.
 - **Fake / fixture:** a fake is a pretend provider that answers instantly for free; a fixture is pytest's way of handing each test a fresh one
 - **JSON mode:** asking the model to answer in strict machine readable format, so code can read it reliably
 - **Tool call:** a model asking to use a tool ("search the web for X") instead of answering. The researcher relies on this
+- **Feed:** fixed code that reads a fixed list, such as the YC batch. No AI decides anything
+- **Hunter agent:** an AI agent with a goal ("find US pre-seed announcements this week") that chooses its own searches
+- **Scope check:** the cheap first filter that removes agencies, funds, side projects and companies outside the US and Israel before any money is spent on research
+- **Quality points:** points for each fact-checked "yes" about a company (paying customers +2, a red flag such as a token sale -3). Their sum is the quality score
+- **Legit check:** outside proof the company is real: named backers, a selective accelerator, paying customers, revenue, or open hiring. Hot needs at least one
+- **Timing strength:** how sure we are they are raising now: strong, medium, weak or none
+- **Tier:** Hot, Interesting, Watchlist or Pass. Computed by code from quality, legit and timing, never by a model
+- **trafilatura:** a library that turns a messy web page into just its readable text
+- **Phase 2 keys:** keys needed later (feedback buttons), listed separately by the key check so they are not flagged as missing
 - **Secret (`FEEDBACK_SECRET`):** a random value only our system knows, used to sign the one click links so nobody can fake a click

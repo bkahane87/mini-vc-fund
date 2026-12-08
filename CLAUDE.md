@@ -4,7 +4,7 @@ A personal multi agent system that finds pre seed, seed and Series A startups be
 
 - Design: `docs/design.md` (its signals section is replaced by `docs/sourcing.md`)
 - What the agents look for: `docs/sourcing.md`
-- Current build plan: `docs/plans/2026-12-08-first-check-update.md`, which supersedes `docs/plans/2026-11-22-sourcing-agents-v1.md` from Task 3 onward
+- Current build plan: `docs/plans/2026-12-08-working-product.md`, which supersedes both older plans from Task 3 onward
 
 ## Who you are working with
 
@@ -23,6 +23,6 @@ Ben is not technical. He is learning by building this. Teaching matters as much 
 
 - Never print, echo or log API keys or passwords. Never ask Ben to paste a key into the chat; he types keys into `.env` himself.
 - Never commit `.env`. Check `.gitignore` before every commit.
-- No LinkedIn scraping. No X (Twitter) data. Store only public professional information.
+- No LinkedIn or X scraping or APIs. Reddit, LinkedIn and X content only as public pages returned by Exa search. Store only public professional information.
 - Tests never call the internet; use fixtures and fakes.
 - Keep explanations short and plain. Lead with what matters.
