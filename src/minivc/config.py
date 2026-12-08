@@ -11,7 +11,7 @@ MODELS: dict[str, tuple[str, str]] = {
     # (google/gemma-4-31b-it:free was the first pick but returned 429 "provider busy" on 2026-12-04.)
     "spotter": ("gemini:gemini-3.5-flash-lite", "openrouter:nvidia/nemotron-3.5-lightning:free"),
     # Multi-step web research with tools, the highest volume paid job. Haiku is 20x cheaper than Sonnet;
-    # the phase 7 test set checks whether its research is good enough. Backup: newest Gemini Flash.
+    # the test set (plan 2) checks whether its research is good enough. Backup: newest Gemini Flash.
     "researcher": ("openrouter:anthropic/claude-haiku-5.5", "gemini:gemini-3.8-flash"),
     # Applies scoring rules and explains: quality matters. Same backup.
     "judge": ("openrouter:anthropic/claude-sonnet-5.5", "gemini:gemini-3.8-flash"),
@@ -31,6 +31,15 @@ HOT_CAP = 5  # most Hot companies in one daily alert
 HALF_LIFE_DAYS = 30  # a signal loses half its weight every 30 days
 WATCHLIST_EXPIRY_DAYS = 90  # single signal companies drop off after 90 days with nothing new
 WEIGHTS: dict[str, float] = {
-    "show_hn": 1.0,
-    "product_hunt_launch": 1.0,
+    "form_d_open": 2.0,  # Form D, amount sold below amount offered: raising now
+    "form_d_recent": 2.0,  # Form D, first sale within RECENT_FIRST_SALE_DAYS
+    "form_c_open": 1.0,  # live crowdfunding offering (Form C): weaker evidence
 }
+
+# First check target (docs/sourcing.md)
+MAX_TOTAL_RAISED_USD = 5_000_000  # total raised at most $5M
+PRESEED_OFFERING_MIN = 100_000  # Form D offering size counted as a pre-seed round
+PRESEED_OFFERING_MAX = 5_000_000
+MAX_COMPANY_AGE_YEARS = 3  # incorporated within the last 3 years
+RECENT_FIRST_SALE_DAYS = 90  # a closed round still counts if its first sale was this recent
+JUST_RAISED_WINDOW_DAYS = 365  # "just took a first check" window for Hot
