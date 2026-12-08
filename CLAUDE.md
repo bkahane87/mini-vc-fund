@@ -2,8 +2,9 @@
 
 A personal multi agent system that finds pre seed, seed and Series A startups before they raise, researches them with cited sources, scores them, and emails Ben the best ones. Built by Ben Kahane to learn Claude Code and agentic AI.
 
-- Design: `docs/design.md`
-- Current build plan: `docs/plans/2026-11-22-sourcing-agents-v1.md`
+- Design: `docs/design.md` (its signals section is replaced by `docs/sourcing.md`)
+- What the agents look for: `docs/sourcing.md`
+- Current build plan: `docs/plans/2026-12-08-first-check-update.md`, which supersedes `docs/plans/2026-11-22-sourcing-agents-v1.md` from Task 3 onward
 
 ## Who you are working with
 
