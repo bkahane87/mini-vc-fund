@@ -1,13 +1,13 @@
 # Sourcing Spec: First Check Companies
 
-Updated Dec 8, 2026. This file replaces the "Signals in version 1" section of `docs/design.md` and is the source of truth for what the agents look for.
+Updated Dec 8, 2026 (second revision: Form D and Form C removed; agents hunt instead of one filing feed). This file replaces the "Signals in version 1" section of `docs/design.md` and is the source of truth for what the agents look for.
 
 ## Target
 
 - Companies raising a pre-seed now, or that raised a pre-seed in the last 12 months
 - Total raised at most $5M (`MAX_TOTAL_RAISED_USD`)
 - US and Israel; any sector; Ben's theses weight fit
-- Legit operating companies: a real team, a product or pilot, and at least one outside proof (investors, selective accelerator, customers, verified revenue, or open hiring)
+- Legit operating companies: a real team, a product or pilot, and at least one outside proof (investors, selective accelerator, customers, revenue, or open hiring)
 
 ## Not wanted
 
@@ -17,119 +17,92 @@ Updated Dec 8, 2026. This file replaces the "Signals in version 1" section of `d
 - Companies past about $5M raised, or at Series A and beyond
 - Idea-only posts with no product, team or customers
 
-## Every lead must answer two questions
+## How companies get in
 
-1. **Timing:** are they raising now, or did they just take a first check?
-2. **Quality:** is there linked evidence this could be a great company? (See Quality signals.)
+- Any one source is enough. A company does not need to be found twice.
+- Every source writes leads in the same format to one shared pool.
+- The same company found by two sources becomes one record with two signals, which raises its priority.
+- Sources run independently. One failing never stops the others or the daily email.
+
+## Two kinds of signals
+
+| Kind | Question | Examples |
+|---|---|---|
+| Quality | Is this company good? | Paying customers, revenue, named backers, selective accelerator, hiring, founders who built before |
+| Timing | Are they raising now or did they just raise? | Accelerator batch, raising post, pre-seed announced, founding roles open at a young company |
+
+### Timing strength
+
+- **Strong:** in a current accelerator batch or demo day within about 8 weeks; founder or investor says they are raising now; pre-seed announced in the last 90 days
+- **Medium:** pre-seed announced 3 to 12 months ago; young company with founding roles open and no announced round
+- **Weak:** website or product changes, social buzz with no money or hiring evidence
+- A missing announcement is never evidence of no raise
+
+### Tiers
+
+- **Hot:** legit, strong quality, and strong or medium timing
+- **Interesting:** legit with good quality, any timing
+- **Watchlist:** promising but thin evidence or no timing yet; rechecked weekly (phase 2)
+- **Pass:** out of scope or weak
 
 ## Sources
 
-### A. Raising now
+### Feeds (plain code, fixed lists)
 
-| Source | Exactly what we look for | Access | When |
+| Source | What we take | Access | When |
 |---|---|---|---|
-| SEC Form D | New filings (not amendments) by operating companies. Offering between $100K and $5M. Amount sold below amount offered (round still open) or first sale in the last 90 days. Incorporated within the last 3 years. Industry not a pooled investment fund or real estate. | EDGAR daily index, free. User-Agent with contact email; stay under 10 requests a second. | Plan 1 |
-| SEC Form C (crowdfunding) | Live Reg CF offerings (Wefunder, Republic, StartEngine). Tech or health only. Use the filing's revenue and employee numbers as evidence. Skip consumer retail (restaurants, breweries, salons). | EDGAR, free | Plan 1, last task |
-| YC current batch | Companies in the current batch before Demo Day; Launch YC and Launch HN posts | yc-oss daily JSON, free | Plan 2 |
-| Accelerator cohorts and demo days | Cohort announcements and demo day company lists: Techstars, a16z speedrun, Antler, Neo, Pear, Entrepreneur First, South Park Commons, AI Grant, HF0, 8200 EISP and other Israeli programs; university venture competitions (NYU, Columbia, Cornell Tech, YU) | Exa search | Plan 2 |
-| NYC pitch nights | Luma events titled pitch night, demo night, founder showcase; the presenting companies | Exa search over Luma pages | Plan 2 |
-| OpenVC investor deal flow | Ben signs up as an investor to receive pre-seed decks from founders actively raising | Manual, free | Optional |
+| YC current batch | Active companies in the current batch, US or Israel locations | yc-oss JSON, free | Phase 1 |
 
-### B. Just took a first check
+### Hunter agents (AI with search tools, decide their own searches)
 
-| Source | Exactly what we look for | Access | When |
-|---|---|---|---|
-| Funding news | "Pre-seed" announcements in the last 7 days, round at most $5M: TechCrunch, press release wires, Geektime, CTech Startup Boarding Pass, VC Cafe weekly Firgun | Exa news search | Plan 2 |
-| Investor posts | "Why we invested" posts and new portfolio entries at first-check funds (Hustle Fund, Precursor, Afore, Pear, Neo, 1517, Remagine, Fresh.Fund and similar) and active angels | Exa search | Plan 2 |
-| Grants | SBIR and NSF awards (US); Israel Innovation Authority grants | SBIR.gov API, Exa | Plan 2 |
+Each mission is one hunter run with its own goal. All search through Exa; no Reddit, X or LinkedIn APIs and no scraping.
 
-### C. Founders talking in public (Exa search over indexed pages; no Reddit or X API)
+| Mission | What it hunts | When |
+|---|---|---|
+| US pre-seed news | Pre-seed announcements in the last 7 days, round at most $5M: TechCrunch, press release wires, newsletters, local tech press (NYC especially) | Phase 1 |
+| Israel pre-seed news | Geektime, CTech Startup Boarding Pass, VC Cafe Firgun, Israeli fund announcements | Phase 1 |
+| Investor posts | "Why we invested" posts and new portfolio entries at first-check funds (Hustle Fund, Precursor, Afore, Pear, Neo, 1517, Remagine, Fresh.Fund and similar) and active angels | Phase 1 |
+| Founder posts | Reddit, LinkedIn, X and blog posts that Exa has indexed: raising or closed posts, revenue milestones, first customers, "hiring our founding engineer", "out of stealth" | Phase 1 |
+| Accelerator cohorts | Cohort announcements and demo day lists: Techstars, a16z speedrun, Antler, Neo, Pear, Entrepreneur First, South Park Commons, AI Grant, HF0, 8200 EISP and other Israeli programs; NYU, Columbia, Cornell Tech, YU venture competitions | Phase 1 |
+| NYC pitch nights | Luma events titled pitch night, demo night, founder showcase; the presenting companies | Phase 2 |
+| Talent | Stealth founders, departures from strong companies with a listed next role (Specter, 100 free calls a day) | Phase 2 |
+| Directories and grants | Start-Up Nation Central Finder, YC Work at a Startup, Wellfound, TrustMRR, SBIR and NSF, Israel Innovation Authority | Phase 2 |
 
-- **Reddit** (r/startups, r/SaaS, r/ycombinator, r/indiehackers, r/Entrepreneur, sector subs such as r/healthIT)
-  - Post patterns: "closed our pre-seed", "raising our pre-seed", deck feedback for a live product, revenue milestones ("hit $10K MRR", "first paying customer", "first enterprise contract"), "we got into YC / Techstars"
-  - Required: a company website in the post or profile
-  - Skip: idea validation with no product, agencies, "I will build your MVP"
-- **X** (only pages Exa has indexed)
-  - Founders: "excited to announce our pre-seed", "out of stealth", "hiring our first engineer"
-  - Investors: "thrilled to lead the pre-seed", "first check into"
-- **LinkedIn public posts** (only pages Exa has indexed)
-  - "starting something new", "day 1 at [stealth]", "we raised our pre-seed", "hiring a founding engineer"
-- **Blogs, Substack, Medium**
-  - Founder posts: "why I left X to start Y", building in public updates with real numbers
-  - Company blog launch posts and changelogs
+### Post patterns the founder posts mission looks for
 
-### D. Team formation (before the raise)
-
-- Specter talent signals: new stealth or founder titles, departures from strong companies with a listed next role, group departures
-- A departure alone never passes Watchlist
-- Specter MCP, 100 free calls a day; Plan 2
-
-### E. Directories to scan
-
-| Directory | Use |
-|---|---|
-| Start-Up Nation Central Finder (Israel) | Pre-Funding and Pre-Seed stages, 10 or fewer employees, recently updated. No public API: search it through Exa; check its terms before any automation. |
-| YC Work at a Startup | Early YC companies hiring founding roles |
-| Wellfound | Startup profiles with stage and team size; reached through Exa search, never scraped |
-| TrustMRR | Stripe-verified revenue; evidence, and discovery for companies with real MRR |
-| Indie Hackers | Revenue posts; evidence only |
-| BetaList | Pre-launch startups; counts only with another signal |
-| Wefunder, Republic, StartEngine | Covered by Form C |
+- **Reddit** (r/startups, r/SaaS, r/ycombinator, r/indiehackers, r/Entrepreneur, sector subs such as r/healthIT): "closed our pre-seed", "raising our pre-seed", deck feedback for a live product, "hit $10K MRR", "first paying customer", "first enterprise contract", "we got into YC / Techstars". Requires a company website in the post or profile. Skip idea validation, agencies, "I will build your MVP".
+- **X:** founders "excited to announce our pre-seed", "out of stealth", "hiring our first engineer"; investors "thrilled to lead the pre-seed", "first check into"
+- **LinkedIn public posts:** "starting something new", "day 1 at [stealth]", "we raised our pre-seed", "hiring a founding engineer"
+- **Blogs, Substack, Medium:** "why I left X to start Y", building in public updates with real numbers, launch posts and changelogs
 
 ## Quality signals: what makes a company great
 
-Every quality signal needs a source link. "Unknown" is allowed; guessing is not. School, gender and other demographics are never scored.
+Every quality signal needs a source link and a quote from that page. "Unknown" is allowed; guessing is not. School, gender and other demographics are never scored.
 
-- **Team**
-  - Founder market fit: worked inside the problem they are solving
-  - Has built before: prior startup, early employee at a breakout company, shipped a product people used
-  - At least one technical founder
-  - Full-time team of 2 or more
-- **Backers**
-  - Named pre-seed funds or active angels
-  - Selective accelerator
-  - Grants
-- **Traction ladder**
-  - 0: idea or waitlist only
-  - 1: product live
-  - 2: real users (reviews, active community, pilots)
-  - 3: paying customers (pricing page plus named customers or case studies)
-  - 4: revenue (verified on TrustMRR or Form C, or credible ARR claims labeled "claimed")
-- **Momentum**
-  - Founding roles open on public job boards
-  - Team growing
-  - Traffic surge (Specter, plan 2)
-  - Shipping often (changelog, release notes)
-- **Market and timing**
-  - Fits one of Ben's theses
-  - Clear buyer with budget
-  - A reason it works now that it could not before
-- **Red flags**
-  - No product 12 or more months after founding
-  - Solo founder with no traction
-  - Vague claims with no links
-  - Services revenue presented as product revenue
-  - Token sales
+- **Team:** founder market fit (worked inside the problem); has built before (prior startup, early at a breakout company, shipped a product people used); at least one technical founder; full-time team of 2 or more
+- **Backers:** named pre-seed funds or active angels; selective accelerator; grants
+- **Traction ladder:** 0 idea or waitlist only; 1 product live; 2 real users (reviews, community, pilots); 3 paying customers (pricing page plus named customers or case studies); 4 revenue (verified on TrustMRR, or credible claims labeled "claimed")
+- **Momentum:** founding roles open on public job boards; team growing; shipping often
+- **Market and timing:** fits one of Ben's theses; clear buyer with budget; a reason it works now
+- **Red flags:** no product 12 or more months after founding; solo founder with no traction; vague claims with no links; services revenue presented as product revenue; token sales
+- Founder pedigree is one line among many, never a knockout
 
-## Scoring changes
+## Fact checking
 
-- Hot requires all three:
-  - **In window:** raising now, or first check within the last 365 days
-  - **Legit:** at least one of named investors or selective accelerator, traction level 3 or higher, open roles on a job board, Form C revenue above zero
-  - **Fit:** judge's rubric score at or above the Hot threshold
-- The judge scores each rubric criterion with cited fact IDs or "unknown"
-- Ben writes `rubric.md` and `theses.md` before Task 8
+- The researcher must attach a link and a quote to every claim
+- Code opens each link and checks the quote is really on the page
+- Claims that fail become "unknown"
 
 ## Budget
 
 | Item | Cost |
 |---|---|
-| SEC EDGAR, yc-oss, job boards, SBIR | $0 |
-| Exa | About $5 per 1,000 searches; the free $10 a month covers about 2,000, so budget about 60 a day across spotters |
-| Specter | 100 free calls a day |
-| Claude | About $5 a month (Haiku researcher, Sonnet judge, 10 companies a day) |
+| yc-oss, job boards, page fetches | $0 |
+| Exa | Free monthly credit; capped at 60 searches a day across hunters and researcher |
+| Gemini (hunters, scope check) | Free tier |
+| Claude (researcher, judge) | Under the $10 a month cap; above it, jobs switch to the Gemini backup |
 
 ## Build order
 
-- **Plan 1:** Live Raises (Form D, then Form C) end to end
-- **Plan 2:** YC batch, then funding news and investor posts, then accelerators and demo days, then founder posts (Reddit, X, LinkedIn, blogs), then Specter talent, then directories and grants
+- **Phase 1, working product:** YC feed, five hunter missions, merge, scope check, researcher, fact check, judge, daily email
+- **Phase 2, tuning:** Meet/Watch/Pass feedback, test set and backtest, weekly watchlist recheck, Sunday roundup, NYC pitch nights, Talent, directories and grants, scoreboard
